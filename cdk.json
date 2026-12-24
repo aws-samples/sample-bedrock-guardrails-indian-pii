@@ -1,0 +1,46 @@
+{
+  "app": "python3 app.py",
+  "watch": {
+    "include": [
+      "**"
+    ],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/__pycache__",
+      "tests",
+      ".venv",
+      "reports"
+    ]
+  },
+  "context": {
+    "region": "ap-south-1",
+    "guardrailName": "indian-personal-data",
+    "aadhaarFirstDigit": "strict",
+    "useRestrictedUpi": false,
+    "modelId": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "foundationModelId": "anthropic.claude-haiku-4-5-20251001-v1:0",
+    "inferenceRegions": [
+      "ap-south-1",
+      "ap-south-2"
+    ],
+    "enableComprehend": true,
+    "comprehendMinScore": 0.8,
+    "latinScriptThreshold": 0.8,
+    "enableCheckDigitValidator": false,
+    "aadhaarChecksum": "verhoeff",
+    "enableInvocationLogging": true,
+    "overwriteInvocationLogging": false,
+    "logRetentionDays": 365,
+    "retainData": false,
+    "toolChunkChars": 20000,
+    "apiRateLimit": 10,
+    "apiBurstLimit": 20,
+    "allowDebugTrace": false,
+    "enableIamTestHook": false,
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "weak",
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true
+  }
+}

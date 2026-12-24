@@ -1,0 +1,11 @@
+# Example allowlist of UPI payment handles for the optional restricted UPI pattern
+# (context useRestrictedUpi=true). Replace with the handles your app expects.
+# Handles are matched literally; use letters only.
+handles:
+  - okaxis
+  - okhdfcbank
+  - okicici
+  - oksbi
+  - ybl
+  - paytm
+  - upi

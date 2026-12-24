@@ -1,0 +1,12 @@
+.venv/
+cdk.out/
+reports/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.DS_Store
+*.egg-info/
+build/
+.report.json
+.holmes/

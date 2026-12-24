@@ -1,0 +1,45 @@
+# Single source of truth for the guardrail entities, the guardrail regex filters,
+# and the CloudWatch Logs custom data identifiers.
+#
+# Read by: stacks/config_loader.py (AWS CDK), src/pii_filter/patterns.py (AWS Lambda),
+# examples/create_guardrail.py (boto3), and the unit tests.
+#
+# Patterns are YAML single-quoted strings, so backslashes stay literal.
+# {first} in IN_AADHAAR is replaced by [2-9] (aadhaarFirstDigit=strict, the default)
+# or [0-9] (aadhaarFirstDigit=relaxed). The [2-9] start is a heuristic.
+
+guardrail:
+  # Order matters: the parity test compares it with the post's excerpt.
+  entities: [NAME, PHONE, EMAIL, ADDRESS, AGE]
+  regexes:
+    - name: IN_AADHAAR
+      pattern: '\b{first}[0-9]{3}(?:[ -]?[0-9]{4}){2}\b'
+      description: Aadhaar number
+    - name: IN_VID
+      pattern: '\b[0-9]{4}(?:[ -]?[0-9]{4}){3}\b'
+      description: Aadhaar Virtual ID
+    - name: IN_PAN
+      pattern: '\b[A-Za-z]{5}[0-9]{4}[A-Za-z]\b'
+      description: Permanent Account Number
+    - name: IN_IFSC
+      pattern: '\b[A-Za-z]{4}0[A-Za-z0-9]{6}\b'
+      description: Indian Financial System Code
+    - name: IN_UPI_ID
+      pattern: '\b[A-Za-z0-9._-]{2,256}@[A-Za-z]{2,64}\b'
+      description: UPI ID (also matches email addresses; see the restricted variant)
+  # Optional restricted UPI pattern (context useRestrictedUpi=true). {handles} is
+  # replaced by the handles in config/upi_handles.yaml, joined with |.
+  restricted_upi_template: '\b[A-Za-z0-9._-]{2,256}@(?:{handles})\b'
+  first_digit:
+    strict: '[2-9]'
+    relaxed: '[0-9]'
+
+# CloudWatch Logs data protection custom data identifiers. Limits: up to 10
+# identifiers, 200 characters each, no parentheses.
+cloudwatch_logs_identifiers:
+  - name: InAadhaar
+    regex: '[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}'
+  - name: InVid
+    regex: '[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}'
+  - name: InPan
+    regex: '[A-Za-z]{5}[0-9]{4}[A-Za-z]'
