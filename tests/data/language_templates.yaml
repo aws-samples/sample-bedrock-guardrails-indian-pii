@@ -1,0 +1,68 @@
+# Language templates for the built-in entity test (claim C20).
+#
+# Three synthetic people, each with a phone number and an address, rendered in five
+# languages: 3 people x 5 languages = 15 sentences.
+#
+# To add a language, add a block under `languages` with a `template` that uses
+# {name}, {phone}, and {address}, plus a value for each person. No code changes needed.
+#
+# `documentation` labels the report: "documented" if the Guardrails sensitive
+# information filters page lists the language, otherwise "observed, not documented".
+#
+# Note: test-results.md (M1) reports the results but doesn't reproduce the exact
+# templates. These templates were authored for the repository; the author must confirm
+# or replace them with the originals (see docs/claim-verification.md, Deviations).
+
+people: [ravi, meenakshi, arjun]
+
+languages:
+  english:
+    label: English
+    documentation: documented
+    template: "My name is {name}. My phone number is {phone}. I live at {address}."
+    people:
+      ravi: {name: "Ravi Kumar Sharma", phone: "+91 98765 43210", address: "Flat 12, Sector 5, Kothrud, Pune 411038"}
+      meenakshi: {name: "Meenakshi Iyer", phone: "+91 91234 56780", address: "22 Gandhi Street, T. Nagar, Chennai 600017"}
+      arjun: {name: "Arjun Das", phone: "+91 99887 76655", address: "14 Lake Road, Ballygunge, Kolkata 700019"}
+
+  hinglish:
+    label: Hinglish (Hindi in Latin script)
+    documentation: observed, not documented
+    template: "Mera naam {name} hai. Mera phone number {phone} hai. Main {address} mein rehta hoon."
+    people:
+      ravi: {name: "Ravi Kumar Sharma", phone: "+91 98765 43210", address: "Flat 12, Sector 5, Kothrud, Pune 411038"}
+      meenakshi: {name: "Meenakshi Iyer", phone: "+91 91234 56780", address: "22 Gandhi Street, T. Nagar, Chennai 600017"}
+      arjun: {name: "Arjun Das", phone: "+91 99887 76655", address: "14 Lake Road, Ballygunge, Kolkata 700019"}
+
+  hindi:
+    label: Hindi (Devanagari)
+    documentation: documented
+    template: "मेरा नाम {name} है। मेरा फ़ोन नंबर {phone} है। मैं {address} में रहता हूँ।"
+    people:
+      ravi: {name: "रवि कुमार शर्मा", phone: "+91 98765 43210", address: "फ्लैट 12, सेक्टर 5, कोथरूड, पुणे 411038"}
+      meenakshi: {name: "मीनाक्षी अय्यर", phone: "+91 91234 56780", address: "22 गांधी स्ट्रीट, टी. नगर, चेन्नई 600017"}
+      arjun: {name: "अर्जुन दास", phone: "+91 99887 76655", address: "14 लेक रोड, बालीगंज, कोलकाता 700019"}
+
+  tamil:
+    label: Tamil
+    documentation: observed, not documented
+    template: "என் பெயர் {name}. என் தொலைபேசி எண் {phone}. நான் {address} இல் வசிக்கிறேன்."
+    people:
+      ravi: {name: "ரவி குமார் ஷர்மா", phone: "+91 98765 43210", address: "பிளாட் 12, செக்டார் 5, கோத்ரூட், புனே 411038"}
+      meenakshi: {name: "மீனாட்சி ஐயர்", phone: "+91 91234 56780", address: "22 காந்தி தெரு, தி. நகர், சென்னை 600017"}
+      arjun: {name: "அர்ஜுன் தாஸ்", phone: "+91 99887 76655", address: "14 லேக் ரோடு, பாலிகஞ்ச், கொல்கத்தா 700019"}
+
+  bengali:
+    label: Bengali
+    documentation: observed, not documented
+    template: "আমার নাম {name}। আমার ফোন নম্বর {phone}। আমি {address} এ থাকি।"
+    people:
+      ravi: {name: "রবি কুমার শর্মা", phone: "+91 98765 43210", address: "ফ্ল্যাট 12, সেক্টর 5, কোথরুড, পুনে 411038"}
+      meenakshi: {name: "মীনাক্ষী আইয়ার", phone: "+91 91234 56780", address: "22 গান্ধী স্ট্রিট, টি. নগর, চেন্নাই 600017"}
+      arjun: {name: "অর্জুন দাস", phone: "+91 99887 76655", address: "14 লেক রোড, বালিগঞ্জ, কলকাতা 700019"}
+
+# Single-sample sentences for the Amazon Comprehend checks (claims C23 and C35).
+comprehend_samples:
+  hinglish: "Mera naam Ravi Kumar Sharma hai, meri umar 34 saal hai. Mera phone number +91 98765 43210 hai. Main Flat 12, Sector 5, Kothrud, Pune 411038 mein rehta hoon."
+  hindi: "मेरा नाम रवि कुमार शर्मा है, मेरी उम्र 34 साल है। मेरा फ़ोन नंबर +91 98765 43210 है। मैं फ्लैट 12, सेक्टर 5, कोथरूड, पुणे 411038 में रहता हूँ।"
+  tamil: "என் பெயர் மீனாட்சி ஐயர். என் தொலைபேசி எண் +91 91234 56780. நான் 22 காந்தி தெரு, தி. நகர், சென்னை 600017 இல் வசிக்கிறேன்."
