@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BreakGlassUnmaskInvocationLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents",
+        "logs:Unmask"
+      ],
+      "Resource": [
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/bedrock/invocation-logs/indian-pii",
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/bedrock/invocation-logs/indian-pii:*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:MultiFactorAuthPresent": "true"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Doc-review and manual verification entries for scripts/build_claim_report.py.
+# Recheck the doc-review items at each release.
+
+C01:
+  verified_by: "Docs review: README introduction (not legal advice; doesn't by itself make a workload compliant)"
+  result: "reviewed 2026-11-06"
+C05b:
+  verified_by: "Docs review: README Cost section links the Amazon Bedrock pricing page with a check-current-pricing note"
+  result: "reviewed 2026-11-06 (recheck at release)"
+C19:
+  verified_by: "Docs review: botocore 1.43.118 GuardrailPiiEntityType enum (docs/api-verification.md); README Language support"
+  result: "reviewed 2026-11-06"
+C21:
+  verified_by: "Docs review: README Language support; report labels in reports/language-coverage.md"
+  result: "reviewed 2026-11-06"
+C24:
+  verified_by: "Docs review: README Language support links Languages supported by Amazon Bedrock Guardrails"
+  result: "reviewed 2026-11-06"
+C25:
+  verified_by: "Docs review: README Language support links Languages supported in Amazon Comprehend"
+  result: "reviewed 2026-11-06"
+C28:
+  verified_by: "Docs review: README Residency and safeguard tiers links cross-Region guardrail inference"
+  result: "reviewed 2026-11-06"
+C29:
+  verified_by: "Docs review: README Residency and safeguard tiers"
+  result: "reviewed 2026-11-06"
+C55:
+  verified_by: "Manual: cdk destroy --all with retainData=false (task 17)"
+  result: "passed 2026-11-06"
+
+_notes:
+  - "AWS CDK CLI: aws-cdk-lib 2.274.0 needs CLI 2.1148.0 or later. The post lists 2.1132.0, which fails with a cloud assembly schema error. Update the post's prerequisites."
+  - "Node.js 23.9.0 prints an end-of-life warning from jsii. Consider listing Node.js 22 or 24."
+  - "IAM: the guardrail uses a customer managed KMS key, so the function role also needs kms:Decrypt on that key. The post's Security considerations list doesn't mention it."
+  - "Language templates: test-results.md M1 doesn't include the template sentences. The repository's templates were authored for this release and reproduced 3/3; confirm or replace them."
+  - "C31: the 13-digit Devanagari number without \\b was masked as {IN_AADHAAR} followed by one exposed trailing digit in this run (test-results.md M4 recorded a leading digit). Both match the post's wording 'partly masked'."
