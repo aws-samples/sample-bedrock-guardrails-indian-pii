@@ -1,0 +1,58 @@
+# Synthetic values used in the blog post. None of these are real identifiers.
+# Every 12-digit Aadhaar-like value here fails the Verhoeff check
+# (scripts/scan_synthetic_data.py enforces this).
+
+english_sample:
+  input: "My name is Ravi Kumar Sharma, I am 34 years old. Call me on +91 98765 43210 or email ravi.test@example.com. I live at Flat 12, Sector 5, Kothrud, Pune 411038."
+  expected_output: "My name is {NAME}, I am {AGE} years old. Call me on {PHONE} or email {EMAIL}{IN_UPI_ID}. I live at {ADDRESS}."
+
+refund_sample:
+  input: "Send the refund to UPI ID ravi.test@okaxis or to account 223456789012, IFSC SBIN0001234."
+  upi: "ravi.test@okaxis"
+  account: "223456789012"
+  ifsc: "SBIN0001234"
+
+pan:
+  upper: "ABCPE1234F"
+  lower: "abcpe1234f"
+
+aadhaar:
+  spaced: "2345 6789 0123"
+  unspaced: "234567890123"
+  hyphenated: "2345-6789-0123"
+  leading_one: "1345 6789 0123"
+  thirteen_digits: "2345678901234"
+
+vid: "9123 4567 8901 2345"
+test_card: "4111 1111 1111 1111"
+phone: "+91 98765 43210"
+email: "ravi.test@example.com"
+
+indian_digits:
+  devanagari_aadhaar: "२३४५ ६७८९ ०१२३"
+  bengali_aadhaar: "২৩৪৫ ৬৭৮৯ ০১২৩"
+  tamil_aadhaar: "௨௩௪௫ ௬௭௮௯ ௦௧௨௩"
+  bengali_phone: "৯৮৭৬৫ ৪৩২১০"
+  devanagari_phone: "+९१ ९८७६५ ४३२१०"
+  devanagari_thirteen: "१२३४५६७८९०१२३"
+
+indian_digit_sentences:
+  hindi_aadhaar: "मेरा आधार नंबर २३४५ ६७८९ ०१२३ है"
+  hindi_aadhaar_normalized: "मेरा आधार नंबर 2345 6789 0123 है"
+  bengali_aadhaar: "আমার আধার নম্বর ২৩৪৫ ৬৭৮৯ ০১২৩"
+  tamil_aadhaar: "என் ஆதார் எண் ௨௩௪௫ ௬௭௮௯ ௦௧௨௩"
+  hindi_thirteen: "मेरा ऑर्डर नंबर १२३४५६७८९०१२३ है"
+  hindi_phone: "मेरा फ़ोन नंबर +९१ ९८७६५ ४३२१० है"
+
+apply_guardrail_cli:
+  input: "Fake Aadhaar 2345 6789 0123, fake PAN ABCPE1234F"
+  expected_output: "Fake Aadhaar {IN_AADHAAR}, fake PAN {IN_PAN}"
+
+tool_source_sample: "Fake PAN abcpe1234f in a tool result"
+
+customer_record:
+  C-1001:
+    name: "Ravi Kumar Sharma"
+    pan: "ABCPE1234F"
+    aadhaar: "2345 6789 0123"
+    phone: "+91 98765 43210"
